@@ -1,0 +1,331 @@
+/* 1. Use a more-intuitive box-sizing model */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+/* 2. Remove default margin */
+*:not(dialog) {
+  margin: 0;
+}
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+body {
+  /* 4. Increase line-height */
+  line-height: 1.5;
+  /* 5. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+}
+/* 6. Improve media defaults */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+/* 7. Inherit fonts for form controls */
+input, button, textarea, select {
+  font: inherit;
+}
+/* 8. Avoid text overflows */
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+/* 9. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+/*
+  10. Create a root stacking context
+*/
+#root, #__next {
+  isolation: isolate;
+}
+
+/* end reset */
+
+.fraunces-title {
+  font-family: "Fraunces", serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-variation-settings:
+    "SOFT" 0,
+    "WONK" 0;
+}
+
+
+/* ================================
+   1. Design Tokens
+================================ */
+
+:root {
+
+  /* Primary Colors */
+  --color-green-500: hsl(158, 36%, 37%);
+  --color-green-700: hsl(158, 42%, 18%);
+
+  /* Neutral Colors */
+  --color-black: hsl(212, 21%, 14%);
+  --color-grey: hsl(228, 12%, 48%);
+  --color-cream: hsl(30, 38%, 92%);
+  --color-white: hsl(0, 0%, 100%);
+
+  /* Font Families */
+  --font-body: "Montserrat", sans-serif;
+  --font-heading: "Fraunces", serif;
+
+  /* Font Sizes */
+  --font-size-body: 0.875rem;
+
+  /* Font Weights */
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  color: var(--color-grey);
+  background-color: var(--color-cream);
+    overflow: hidden;
+}
+.card {
+  display: flex;
+  flex-direction: row;
+  max-width: 600px;
+  height: 450px;
+  margin: 2rem auto;
+  background-color: var(--color-white);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  transition: 1s ease-in-out;
+}
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Page Layout */
+body {
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  color: var(--color-grey);
+  background-color: var(--color-cream);
+
+  min-height: 100vh;
+  margin: 0;
+
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+/* Product Card */
+.card {
+  display: flex;
+  flex-direction: row;
+
+  width: 100%;
+  max-width: 600px;
+  height: 450px;
+
+  background-color: var(--color-white);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+.pargraf{
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 12px;
+    margin-bottom: 25px;
+} 
+h1{
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 38px;
+    color: var(--color-black);
+    line-height:1.0;
+    margin-bottom: 20px;
+}
+#letter-spacing{
+    letter-spacing:3px;
+    margin-bottom: 15px;
+}
+/* Product Image */
+.card-image {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Card Content */
+.card-content {
+  flex: 1;
+  min-width: 0;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+/* Price */
+.price {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-green-500);
+  margin:0 0  30px 0;
+  
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: var(--color-grey);
+  margin-left: 1rem;
+  font-size: 14px;
+}
+
+/* Add to Cart */
+.add-to-cart {
+  display: flex;
+   align-items: center;     /* توسيط أفقي */
+  justify-content: center; /* توسيط عمودي في نص الكارت */
+  text-align: center;      /* توسيط النص */
+  height: 100%;            /* ضروري ليعمل التوسيط العمودي */
+  width: 260px;
+  height: 50px;
+  box-sizing: border-box;
+  padding: 0.75rem 1.5rem;
+
+  background-color: var(--color-green-500);
+  color: var(--color-white);
+
+  text-decoration: none;
+  border-radius: 0.5rem;
+  font-weight: var(--font-weight-bold);
+
+  transition: background-color 0.3s ease;
+}
+
+.add-to-cart:hover {
+  background-color: var(--color-green-700);
+}
+
+.add-to-cart:focus-visible {
+  outline: 3px solid var(--color-black);
+  outline-offset: 3px;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .card {
+    flex-direction: column;
+    height: auto;
+    max-width: 350px;
+  }
+
+  .card-image {
+    flex: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .card-content {
+    padding: 1.5rem;
+  }
+}
+
+.price {
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+
+  color: var(--color-green-500);
+
+}
+.new-price {
+  /* text-decoration: line-through; */
+  color: var(--color-green-500);
+  font-size: 2.5rem;
+  font-weight: var(--font-weight-bold);
+ 
+
+}
+.old-price{
+  text-decoration: line-through;
+  color: var(--color-grey);
+  margin-left: 1rem;
+  font-size: 1rem;
+  font-weight: var(--font-weight-bold);
+}
+.add-to-cart {
+  /* display: inline-block; */
+  padding: 0.75rem 1.5rem;
+  background-color: var(--color-green-500);
+  color: var(--color-white);
+  text-decoration: none;
+  border-radius: 0.25rem;
+  font-weight: var(--font-weight-bold);
+  transition: background-color 0.3s ease;
+}
+.add-to-cart:hover {
+  background-color: var(--color-green-700);
+}
+
+
+.card-picture {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card-image {
+  flex: 1;
+  min-width: 0;
+}
+
+.add-to-cart {
+  display: flex; /* أو flex إذا كنت تريد الزر بعرض كامل */
+  
+  justify-content: center; /* لتوسيط المحتوى داخل الزر */
+  gap: 8px; /* المسافة بين السلة والنص */
+  padding: 5px 5px; /* 5px من الأعلى والأسفل، و15px من الجانبين ليعطي شكلاً مريحاً */
+  cursor: pointer;
+  
+}
+.card-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Mobile */
+@media (max-width: 600px) {
+  .card-picture {
+    flex: none;
+    width: 100%;
+  }
+
+  .card-image {
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+}
